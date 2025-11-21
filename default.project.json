@@ -1,0 +1,16 @@
+{
+  "name": "roblox-game",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "$className": "ReplicatedStorage" },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "ChatBubble": { "$path": "src/ServerScriptService/ChatBubble.server.lua" },
+      "StarterClothes": { "$path": "src/ServerScriptService/StarterClothes.server.lua" }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "StarterBag": { "$path": "src/StarterGui/StarterBag.client.lua" }
+    }
+  }
+}

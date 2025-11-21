@@ -1,0 +1,1256 @@
+/* Basic layout */
+html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: system-ui, Arial, sans-serif; }
+#game { display: block; width: 100vw; height: 100vh; }
+
+/* Login overlay */
+#loginOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+.loginWindow {
+  width: min(320px, 90vw);
+  background: #1b1f26;
+  border-radius: 12px;
+  border: 1px solid #333;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+.loginHeader {
+  padding: 10px 14px;
+  background: #20242a;
+  border-bottom: 1px solid #333;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.languageToggle {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #3a3f47;
+  background: #2a2f36;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.languageToggle:hover {
+  filter: brightness(1.1);
+}
+.loginBody {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.loginBody label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.loginBody input {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #11151b;
+  color: #eee;
+}
+.loginActions {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+.loginActions button {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #2a2f36;
+  color: #eee;
+  cursor: pointer;
+  font-weight: 600;
+}
+.loginActions button:hover {
+  background: #3a4250;
+}
+.loginError {
+  min-height: 18px;
+  color: #ff9b9b;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Minimap with toggle (open / minimize) */
+#minimapContainer {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  z-index: 18;
+}
+#minimapToggle {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 4px 10px;
+  font-size: 13px;
+  border-radius: 999px;
+  border: 1px solid #3a3f47;
+  background: rgba(20,22,26,0.95);
+  color: #eee;
+  cursor: pointer;
+}
+#minimapToggle:hover {
+  background: #2c3340;
+}
+#minimap {
+  width: 180px;
+  height: 180px;
+  background: rgba(10, 14, 10, 0.9);
+  border-radius: 12px;
+  border: 1px solid #2f3a2f;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  cursor: pointer;
+  display: block;
+}
+#minimapContainer.expanded #minimap {
+  width: 320px;
+  height: 320px;
+}
+#hud { position: fixed; top: 10px; left: 10px; background: rgba(0,0,0,0.5); padding: 8px 10px; border-radius: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#hud input { padding: 6px 8px; border-radius: 6px; border: 1px solid #333; background: #1b1b1b; color: #eee; }
+#hud button { padding: 6px 10px; border-radius: 6px; border: 1px solid #333; background: #2a2a2a; color: #eee; cursor: pointer; }
+#status { margin-inline-start: 8px; opacity: 0.8; }
+#online { margin-inline-start: 10px; color: #b6f7b6; font-weight: 600; }
+#scoreDisplay { margin-inline-start: 10px; color: #FFD700; font-weight: 600; }
+#leaderboardBtn { padding: 6px 10px; margin-inline-start: 6px; font-size: 16px; }
+#adminBtn { padding: 6px 10px; margin-inline-start: 6px; font-size: 16px; background: #343a40; border-color: #444; }
+#soundToggle { padding: 6px 10px; margin-inline-start: 6px; font-size: 15px; background: #2b3440; border-color: #444; border-radius: 999px; }
+
+#chat { position: fixed; left: 50%; transform: translateX(-50%); bottom: 3vh; width: clamp(320px, 70vw, 880px); max-height: 40vh; display: flex; flex-direction: column; gap: 8px; z-index: 20; }
+/* History hidden by default */
+#messages { display: none; }
+/* Overlay history above chat when open */
+#chat.history-open #messages {
+  display: block;
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  bottom: calc(100% + 8px);
+  width: clamp(280px, 60vw, 720px);
+  height: 28vh;
+  background: rgba(0,0,0,0.7);
+  padding: 10px;
+  border-radius: 12px;
+  overflow-y: auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+.msg { margin-bottom: 6px; }
+.msg .name { color: #a0d2ff; margin-inline-end: 6px; }
+#chatToggle { align-self: center; padding: 6px 10px; border-radius: 10px; border: 1px solid #333; background: #262b31; color: #eee; cursor: pointer; opacity: 0.9; }
+#chatToggle:hover { opacity: 1; }
+#chatForm { position: relative; display: grid; grid-template-columns: auto auto auto auto auto auto auto auto 1fr auto; align-items: center; gap: 8px; }
+#emojiBtn, #quickChatBtn { padding: 8px 10px; border-radius: 10px; border: 1px solid #333; background: #2a2a2a; color: #eee; cursor: pointer; }
+#chatInput { width: 100%; min-width: 250px; padding: 10px; border-radius: 10px; border: 1px solid #333; background: #1b1b1b; color: #eee; }
+#chatForm button { padding: 8px 10px; border-radius: 10px; border: 1px solid #333; background: #2a2a2a; color: #eee; cursor: pointer; font-size: 14px; white-space: nowrap; }
+#chatForm button[type="submit"] { padding: 6px 8px; font-size: 11px; min-width: auto; width: fit-content; margin-inline-start: 16px; } /* כפתור שלח קטן מאוד עם רווח */
+#spinWheelBtn { padding: 8px 10px; }
+#emojiPanel { position: absolute; inset-inline-start: 0; bottom: calc(100% + 6px); background: rgba(20,22,26,0.95); border: 1px solid #333; border-radius: 10px; padding: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.35); display: none; z-index: 30; }
+#emojiPanel.open { display: grid; grid-template-columns: repeat(8, 2em); gap: 6px; }
+#emojiPanel .emojiItem { font-size: 20px; line-height: 1; padding: 4px; width: 2em; height: 2em; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #eee; cursor: pointer; }
+#emojiPanel .emojiItem:hover { background: #2a2f36; border-color: #3a3f47; }
+#quickChatPanel { position: absolute; inset-inline-start: 0; bottom: calc(100% + 6px); background: rgba(20,22,26,0.95); border: 1px solid #333; border-radius: 10px; padding: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.35); display: none; z-index: 30; min-width: 200px; }
+#quickChatPanel.open { display: flex; flex-direction: column; gap: 4px; }
+#quickChatPanel .quickChatItem { padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #eee; cursor: pointer; text-align: right; font-size: 14px; transition: all 0.2s; }
+#quickChatPanel .quickChatItem:hover { background: #2a2f36; border-color: #3a3f47; }
+
+/* Bag button smaller than chat send button */
+#bagBtn, #shopBtn { width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 1px solid #333; background: #2a2a2a; color: #eee; cursor: pointer; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Bag window panel - appears near emoji button, not covering chat input */
+#bagPanel, #shopPanel, #spinWheelPanel, #gamePanel, #tradePanel { position: fixed; inset: 0; display: none; z-index: 1000; background: rgba(0,0,0,0.35); }
+#bagPanel { z-index: 1200; }
+#bagPanel.open, #shopPanel.open, #spinWheelPanel.open, #gamePanel.open, #tradePanel.open { display: flex; align-items: center; justify-content: center; }
+#bagPanel .bagWindow, #shopPanel .shopWindow, #friendsPanel .friendsWindow, #tradePanel .tradeWindow {
+  width: min(360px, 80vw);
+  background: rgba(20,22,26,0.96);
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+#bagPanel .bagHeader, #shopPanel .shopHeader, #friendsPanel .friendsHeader, #tradePanel .tradeHeader { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 10px 12px; background: #20242a; border-bottom: 1px solid #333; }
+#bagPanel .bagHeader .title, #shopPanel .shopHeader .title, #friendsPanel .friendsHeader .title, #tradePanel .tradeHeader .title { font-weight: 700; }
+#bagPanel .closeBtn, #shopPanel .closeBtn, #friendsPanel .closeBtn, #tradePanel .closeBtn { background: transparent; border: 1px solid #444; color: #ddd; border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+#bagPanel .bagBody, #shopPanel .shopBody { padding: 10px; max-height: 40vh; overflow: auto; }
+
+/* Trade panel */
+.tradeRequestBtn {
+  margin-top: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  background: linear-gradient(135deg, #2f8fff, #1b5cd7);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tradeRequestBtn:hover { filter: brightness(1.1); }
+
+#tradePanel .tradeWindow {
+  width: min(720px, 90vw);
+}
+#tradePanel .tradeBody {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  padding: 14px;
+}
+#tradePanel .tradeColumn {
+  background: rgba(15,17,22,0.9);
+  border: 1px solid #2d3442;
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 220px;
+}
+#tradePanel .tradeColumnTitle {
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tradeItems {
+  min-height: 160px;
+  border: 1px dashed #3a4254;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(0,0,0,0.2);
+}
+.tradeItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.07);
+  font-size: 14px;
+}
+.tradeItem button {
+  background: transparent;
+  border: 1px solid #f44336;
+  color: #f44336;
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.tradeItem button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.tradeColumnActions {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tradeColumnActions button {
+  padding: 8px;
+  border-radius: 8px;
+  background: #2a7de1;
+  border: 1px solid #2f8fff;
+  color: #fff;
+  cursor: pointer;
+}
+.tradeColumnActions button:disabled { opacity: 0.5; cursor: not-allowed; }
+.tradeHint {
+  font-size: 12px;
+  color: #b5c9ff;
+  min-height: 18px;
+}
+.tradeFooter {
+  padding: 12px 14px;
+  border-top: 1px solid #2d3442;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tradeFooterActions {
+  display: flex;
+  gap: 10px;
+}
+.tradeFooterActions button {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #3a4254;
+  background: #272d38;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tradeFooterActions button:first-child {
+  background: #2ecc71;
+  border-color: #27ae60;
+  color: #0f1f11;
+}
+.tradeFooterActions button:last-child {
+  background: #e74c3c;
+  border-color: #c0392b;
+}
+.tradeStatusGroup {
+  display: flex;
+  gap: 16px;
+}
+.tradeStatusLabel {
+  font-size: 12px;
+  color: #8da2d6;
+  margin-bottom: 4px;
+}
+.tradeStatus {
+  min-width: 80px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.tradeStatus.ready {
+  background: #2ecc71;
+  color: #0f1f11;
+  border-color: #27ae60;
+}
+.tradeCompletionMessage {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  color: #f6d365;
+}
+
+#tradeInvite {
+  position: fixed;
+  top: 20px;
+  inset-inline: 0;
+  display: none;
+  justify-content: center;
+  z-index: 1200;
+  pointer-events: none;
+}
+#tradeInvite.visible {
+  display: flex;
+}
+.tradeInviteWindow {
+  pointer-events: auto;
+  background: rgba(17,20,27,0.95);
+  border: 1px solid #2c3342;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tradeInviteActions button {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+#tradeInviteAccept { background: #2ecc71; color: #0f1f11; }
+#tradeInviteReject { background: #e74c3c; color: #fff; }
+/* Tabs for bag & shop categories */
+#bagPanel .tabs, #shopPanel .tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+#bagPanel .tabBtn, #shopPanel .tabBtn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #3a3f47;
+  background: #2a2f36;
+  color: #eee;
+  cursor: pointer;
+  font-size: 12px;
+}
+#bagPanel .tabBtn.active, #shopPanel .tabBtn.active {
+  background: #3a4b5f;
+  border-color: #4a5b6f;
+}
+
+#bagPanel .bagGrid, #shopPanel .shopGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 10px;
+}
+#bagPanel .bagCell, #shopPanel .shopCell { background: #242a31; border: 1px solid #3a3f47; border-radius: 10px; padding: 10px; aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; position: relative; }
+#bagPanel .bagCell.equipped { border-color: #ffd700; box-shadow: 0 0 0 1px rgba(255,215,0,0.5); }
+#bagPanel .bagCell:hover, #shopPanel .shopCell:hover { background: #2d3440; }
+#bagPanel .bagCell .icon, #shopPanel .shopCell .icon { font-size: 22px; line-height: 1; }
+#bagPanel .bagCell .name, #shopPanel .shopCell .name { font-size: 12px; color: #ddd; text-align: center; line-height: 1.1; }
+#shopPanel .shopCell .price { font-size: 11px; color: #FFD700; font-weight: 600; margin-top: 2px; }
+#shopPanel .shopCell.owned { opacity: 0.5; cursor: default; border-color: #555; }
+#shopPanel .shopCell.cant-afford { opacity: 0.7; border-color: #522; color: #faa; }
+
+/* Spin Wheel Panel */
+#spinWheelPanel .spinWheelWindow {
+  width: min(400px, 90vw);
+  background: rgba(20,22,26,0.96);
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  overflow: hidden;
+  padding: 20px;
+}
+#spinWheelPanel .spinWheelHeader {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #20242a;
+  border-bottom: 1px solid #333;
+  margin: -20px -20px 20px;
+}
+#spinWheelPanel .spinWheelHeader .title {
+  font-weight: 700;
+  font-size: 18px;
+}
+#spinWheelPanel .closeBtn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #ddd;
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+#spinWheelPanel .closeBtn:hover {
+  background: #2a2f36;
+}
+#spinWheelPanel .spinWheelContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+#spinWheelPanel .wheelCanvas {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 4px solid #333;
+  background: #111;
+  cursor: pointer;
+  transition: transform 0.1s ease-out;
+}
+#spinWheelPanel .wheelCanvas.spinning {
+  cursor: not-allowed;
+}
+#spinWheelPanel .spinButton {
+  padding: 12px 24px;
+  background: #FFD700;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#spinWheelPanel .spinButton:hover:not(:disabled) {
+  background: #FFC700;
+}
+#spinWheelPanel .spinButton:disabled {
+  background: #555;
+  color: #aaa;
+  cursor: not-allowed;
+}
+#spinWheelPanel .resultMessage {
+  padding: 10px;
+  background: #2a2f36;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFD700;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Game Panel - Overboard Mini Game */
+#gamePanel .gameWindow {
+  width: min(850px, 95vw);
+  background: rgba(20,22,26,0.98);
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#gamePanel .gameHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #20242a;
+  border-bottom: 1px solid #333;
+}
+#gamePanel .gameHeader .title {
+  font-weight: 700;
+  font-size: 18px;
+}
+#gamePanel .gameHeader .closeBtn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #ddd;
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+#gamePanel .gameHeader .closeBtn:hover {
+  background: #2a2f36;
+}
+#gamePanel .gameBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+#gamePanel #gameCanvas {
+  border: 2px solid #333;
+  border-radius: 8px;
+  background: #1a1a1a;
+  image-rendering: pixelated;
+  max-width: 100%;
+  height: auto;
+}
+#gamePanel .gameControls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#gamePanel .gameScore, #gamePanel .gameDistance {
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFD700;
+}
+#gamePanel .gameJumpButton {
+  padding: 10px 20px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#gamePanel .gameJumpButton:hover {
+  background: #45a049;
+}
+#gamePanel .gameJumpButton:active {
+  background: #3d8b40;
+}
+#gamePanel .gameEndButton {
+  padding: 10px 20px;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#gamePanel .gameEndButton:hover {
+  background: #da190b;
+}
+#gamePanel .gameResult {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(20,22,26,0.98);
+  border: 2px solid #FFD700;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  z-index: 1001;
+  min-width: 300px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+#gamePanel .gameResultTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFD700;
+  margin-bottom: 15px;
+}
+#gamePanel .gameResultCoins {
+  font-size: 20px;
+  color: #eee;
+  margin-bottom: 20px;
+}
+#gamePanel .gameResultCoins span {
+  color: #FFD700;
+  font-weight: 700;
+  font-size: 24px;
+}
+#gamePanel .closeResultBtn {
+  padding: 10px 24px;
+  background: #2a2f36;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#gamePanel .closeResultBtn:hover {
+  background: #3a4250;
+}
+
+/* Leaderboard panel */
+#leaderboardPanel { position: fixed; inset: 0; display: none; z-index: 1000; background: rgba(0,0,0,0.35); }
+#leaderboardPanel.open { display: flex; align-items: center; justify-content: center; }
+#leaderboardPanel .leaderboardWindow {
+  width: min(400px, 85vw);
+  max-height: 70vh;
+  background: rgba(20,22,26,0.96);
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+#leaderboardPanel .leaderboardHeader {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px;
+  background: #20242a;
+  border-bottom: 1px solid #333;
+}
+#leaderboardPanel .leaderboardHeader .title { font-weight: 700; font-size: 18px; }
+#leaderboardPanel .leaderboardBody {
+  padding: 12px;
+  overflow-y: auto;
+  max-height: calc(70vh - 60px);
+}
+#leaderboardPanel .leaderboardRow {
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 12px; align-items: center;
+  padding: 10px 8px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  background: rgba(255,255,255,0.03);
+}
+#leaderboardPanel .leaderboardRow.isMe {
+  background: rgba(255, 215, 0, 0.15);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+#leaderboardPanel .leaderboardRow .rank { font-weight: 700; color: #aaa; min-width: 30px; }
+#leaderboardPanel .leaderboardRow .name { color: #eee; font-weight: 500; }
+#leaderboardPanel .leaderboardRow .score { color: #FFD700; font-weight: 600; }
+#leaderboardPanel .leaderboardEmpty {
+  text-align: center; color: #888; padding: 20px;
+}
+
+/* Admin dashboard panel */
+#adminPanel { position: fixed; inset: 0; display: none; z-index: 1000; background: rgba(0,0,0,0.35); }
+#adminPanel.open { display: flex; align-items: center; justify-content: center; }
+#adminPanel .adminWindow {
+  width: min(760px, 96vw);
+  max-height: 82vh;
+  background: rgba(20,22,26,0.97);
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#adminPanel .adminHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #20242a;
+  border-bottom: 1px solid #333;
+}
+#adminPanel .adminHeader .title {
+  font-weight: 700;
+  font-size: 18px;
+}
+#adminPanel .adminHeader .closeBtn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #ddd;
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+#adminPanel .adminBody {
+  padding: 12px 16px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#adminPanel .adminSection {
+  background: rgba(255,255,255,0.02);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+#adminPanel .adminSection .sectionTitle {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #cfd8ff;
+}
+#adminPanel .adminStats {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ddd;
+}
+#adminPanel .adminStats strong {
+  color: #b6f7b6;
+}
+#adminPanel .adminPlayers {
+  max-height: 52vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#adminPanel .adminPlayerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 0.9fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  font-size: 14px;
+}
+#adminPanel .adminPlayerRow.me {
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  background: rgba(255, 215, 0, 0.08);
+}
+#adminPanel .adminPlayerRow .name {
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#adminPanel .adminPlayerRow .id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 11px;
+  color: #9fa6b2;
+  direction: ltr;
+  text-align: left;
+}
+#adminPanel .adminPlayerRow .score {
+  text-align: left;
+  color: #FFD700;
+  font-weight: 600;
+  direction: ltr;
+}
+#adminPanel .adminPlayerRow .controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+#adminPanel .adminPlayerRow .controls button {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2a2a2a;
+  color: #eee;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+#adminPanel .adminPlayerRow .controls button:hover {
+  background: #3a3a3a;
+}
+#adminPanel .adminPlayerRow .controls button.is-on {
+  background: #3a4b5f;
+  border-color: #4a5b6f;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsContainer {
+  position: relative;
+  display: inline-block;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsBtn {
+  background: #2d4a2d;
+  border-color: #3a5a3a;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsBtn:hover {
+  background: #3d5a3d;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsMenu {
+  position: absolute;
+  top: calc(100% + 4px);   /* פתח מטה במקום למעלה, כדי שלא ייחתך מחוץ לפאנל */
+  bottom: auto;
+  right: 0;
+  background: rgba(20, 22, 26, 0.98);
+  border: 1px solid #3a5a3a;
+  border-radius: 8px;
+  padding: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 170px;
+  max-width: 230px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsMenu button {
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2a2a2a;
+  color: #eee;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  transition: all 0.2s;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsMenu button:hover {
+  background: #3a3a3a;
+  border-color: #555;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsMenu .adminAddCoinsQuickBtn {
+  background: #2d4a2d;
+  border-color: #3a5a3a;
+  color: #b6f7b6;
+  font-weight: 600;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsMenu .adminAddCoinsQuickBtn:hover {
+  background: #3d5a3d;
+  border-color: #4a6a4a;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsMenu .adminAddCoinsCustomBtn {
+  background: #3a3a4a;
+  border-color: #4a4a5a;
+  margin-top: 4px;
+}
+#adminPanel .adminPlayerRow .controls .adminAddCoinsMenu .adminAddCoinsCustomBtn:hover {
+  background: #4a4a5a;
+  border-color: #5a5a6a;
+}
+
+/* הודעת מתנה ממנהל */
+.adminGiftOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+.adminGiftWindow {
+  width: min(360px, 90vw);
+  background: rgba(20,22,26,0.98);
+  border-radius: 14px;
+  border: 1px solid #3a3f47;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+  overflow: hidden;
+  animation: popIn 0.18s ease-out;
+}
+.adminGiftHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, #1f2933, #2b3850);
+  border-bottom: 1px solid #3a3f47;
+}
+.adminGiftHeader .title {
+  font-weight: 700;
+  color: #ffd700;
+  font-size: 16px;
+}
+.adminGiftHeader .closeBtn {
+  background: transparent;
+  border: 1px solid #555;
+  color: #ddd;
+  border-radius: 999px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.adminGiftHeader .closeBtn:hover {
+  background: rgba(255,255,255,0.08);
+}
+.adminGiftBody {
+  padding: 14px 16px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.adminGiftBody p {
+  margin: 0 0 6px;
+}
+.adminGiftBody .hint {
+  font-size: 13px;
+  color: #b0b8c4;
+}
+
+@keyframes popIn {
+  from {
+    transform: translateY(10px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Profile Panel */
+#profilePanel {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 1000;
+  background: rgba(0,0,0,0.35);
+}
+#profilePanel.open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#profilePanel .profileWindow {
+  width: min(600px, 90vw);
+  max-height: 85vh;
+  background: rgba(20,22,26,0.97);
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#profilePanel .profileHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #20242a;
+  border-bottom: 1px solid #333;
+}
+#profilePanel .profileHeader .title {
+  font-weight: 700;
+  font-size: 18px;
+}
+#profilePanel .profileHeader .closeBtn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #ddd;
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+#profilePanel .profileBody {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  gap: 20px;
+  flex: 1;
+}
+#profilePanel .profileAvatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+}
+#profilePanel #profileAvatar {
+  background: #1a1d24;
+  border: 2px solid #333;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+#profilePanel .profileName {
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+}
+#profilePanel .profileLevel {
+  font-size: 14px;
+  color: #FFD700;
+  font-weight: 600;
+}
+#profilePanel .profileContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#profilePanel .profileStatusSection,
+#profilePanel .profileWallSection {
+  background: rgba(255,255,255,0.02);
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+#profilePanel .sectionTitle {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #cfd8ff;
+  font-size: 14px;
+}
+#profilePanel .profileStatus {
+  padding: 8px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  min-height: 40px;
+  color: #ddd;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+#profilePanel #profileStatusInput {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #1b1b1b;
+  color: #eee;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+#profilePanel .editBtn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2a2a2a;
+  color: #eee;
+  cursor: pointer;
+  font-size: 13px;
+}
+#profilePanel .editBtn:hover {
+  background: #3a3a3a;
+}
+#profilePanel .profileWall {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#profilePanel .wallPost {
+  padding: 10px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+#profilePanel .wallPost .wallPostAuthor {
+  font-weight: 600;
+  color: #a0d2ff;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+#profilePanel .wallPost .wallPostText {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#profilePanel .wallPost .wallPostTime {
+  color: #888;
+  font-size: 11px;
+  margin-top: 4px;
+}
+#profilePanel .wallPostForm {
+  display: flex;
+  gap: 8px;
+}
+#profilePanel #wallPostInput {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #1b1b1b;
+  color: #eee;
+  font-size: 14px;
+}
+#profilePanel #wallPostBtn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2a2a2a;
+  color: #eee;
+  cursor: pointer;
+  font-size: 14px;
+}
+#profilePanel #wallPostBtn:hover {
+  background: #3a3a3a;
+}
+
+/* Friends Panel */
+#friendsPanel {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+#friendsPanel.open {
+  display: flex;
+}
+#friendsPanel .friendsBody {
+  padding: 10px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.friendsTabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.friendsTabs .tabBtn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #3a3f47;
+  background: #2a2f36;
+  color: #eee;
+  cursor: pointer;
+  font-size: 13px;
+}
+.friendsTabs .tabBtn.active {
+  background: #3a4a5a;
+  border-color: #4a5a6a;
+}
+.friendsList, .requestsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.friendItem, .requestItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.friendName, .requestName {
+  font-weight: 500;
+  color: #eee;
+}
+.friendActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.friendStatus {
+  color: #888;
+  font-size: 12px;
+}
+.requestActions {
+  display: flex;
+  gap: 6px;
+}
+.acceptRequestBtn, .rejectRequestBtn, .removeFriendBtn, .teleportToFriendBtn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2a2a2a;
+  color: #eee;
+  cursor: pointer;
+  font-size: 14px;
+}
+.teleportToFriendBtn {
+  background: #4CAF50;
+  border-color: #5CBF60;
+  font-size: 16px;
+  padding: 6px 10px;
+}
+.teleportToFriendBtn:hover {
+  background: #5CBF60;
+}
+.acceptRequestBtn {
+  background: #4CAF50;
+  border-color: #5CBF60;
+}
+.acceptRequestBtn:hover {
+  background: #5CBF60;
+}
+.rejectRequestBtn {
+  background: #f44336;
+  border-color: #ff5555;
+}
+.rejectRequestBtn:hover {
+  background: #ff5555;
+}
+.removeFriendBtn {
+  background: #666;
+  border-color: #777;
+}
+.removeFriendBtn:hover {
+  background: #777;
+}
+.requestStatus {
+  color: #FFA500;
+  font-size: 12px;
+}
+.emptyList {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* Friend Request Button in Profile */
+.profileFriendsSection {
+  background: rgba(255,255,255,0.02);
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+  margin-top: 12px;
+}
+.friendRequestBtn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2a5a7a;
+  color: #eee;
+  cursor: pointer;
+  font-size: 14px;
+  width: 100%;
+}
+.friendRequestBtn:hover {
+  background: #3a6a8a;
+}
+.friendRequestStatus {
+  margin-top: 8px;
+  font-size: 13px;
+  text-align: center;
+}

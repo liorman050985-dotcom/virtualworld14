@@ -1,0 +1,182 @@
+{
+  "liorman": {
+    "username": "liorman",
+    "passHash": "e4b3c4991da676e49c9c491ad9f06818e3a89fe77d046672aae9d2162e00da81",
+    "coins": 25000,
+    "inventory": [
+      "SwordOfFire",
+      "DiamondHelmet",
+      "MagicCape",
+      "RoyalHat",
+      "GalaxyShirt",
+      "ForestShirt",
+      "ShadowPants",
+      "SkyPants",
+      "HairShortBrown",
+      "HairLongBrown",
+      "HairSpikyBlue",
+      "SpiderManMask",
+      "BirthdayCrown",
+      "AngelWings",
+      "NinjaMask",
+      "GoldShield"
+    ],
+    "clothes": {
+      "shirt": "GalaxyShirt",
+      "pants": "StarterPants",
+      "shoes": null,
+      "hair": "HairSpikyBlue",
+      "hat": "BirthdayCrown",
+      "wings": "AngelWings",
+      "offhand": null
+    },
+    "spinWheelSpins": [
+      "2025-11-20T16:35:54.316Z",
+      "2025-11-20T16:35:58.713Z",
+      "2025-11-20T16:36:02.725Z",
+      "2025-11-20T16:36:06.552Z",
+      "2025-11-20T16:36:10.534Z",
+      "2025-11-20T16:36:25.359Z",
+      "2025-11-20T17:51:00.528Z",
+      "2025-11-20T17:51:04.611Z"
+    ],
+    "status": "מה נשמע חברים עוד יום :) ברוך השם השבח לאל",
+    "wallPosts": [
+      {
+        "author": "liorman",
+        "authorId": "EaSL08k1F11afIzzAAAX",
+        "text": "היי",
+        "timestamp": 1763660591138
+      },
+      {
+        "author": "test",
+        "authorId": "2T0_wWf-tCh2hrFCAAAJ",
+        "text": "היי",
+        "timestamp": 1763710634141
+      }
+    ],
+    "friends": [
+      "test"
+    ],
+    "friendRequests": {
+      "sent": [],
+      "received": []
+    }
+  },
+  "lior": {
+    "username": "lior",
+    "passHash": "e4b3c4991da676e49c9c491ad9f06818e3a89fe77d046672aae9d2162e00da81",
+    "coins": 400,
+    "inventory": [
+      "MagicCape"
+    ],
+    "clothes": {
+      "shirt": "StarterShirt",
+      "pants": null,
+      "shoes": null,
+      "cape": "MagicCape",
+      "hat": "StarterHat"
+    }
+  },
+  "shon1": {
+    "username": "shon1",
+    "passHash": "e4b3c4991da676e49c9c491ad9f06818e3a89fe77d046672aae9d2162e00da81",
+    "coins": 1900,
+    "inventory": [],
+    "clothes": {
+      "shirt": "StarterShirt",
+      "pants": "StarterPants",
+      "shoes": null,
+      "hat": "StarterHat"
+    },
+    "spinWheelSpins": [
+      "2025-11-20T16:12:50.056Z",
+      "2025-11-20T16:12:54.399Z",
+      "2025-11-20T16:12:58.495Z"
+    ]
+  },
+  "shon2": {
+    "username": "shon2",
+    "passHash": "e4b3c4991da676e49c9c491ad9f06818e3a89fe77d046672aae9d2162e00da81",
+    "coins": 1750,
+    "inventory": [],
+    "clothes": {
+      "shirt": null,
+      "pants": null,
+      "shoes": null
+    },
+    "spinWheelSpins": [
+      "2025-11-20T16:16:55.762Z",
+      "2025-11-20T16:16:59.744Z",
+      "2025-11-20T16:17:03.559Z"
+    ]
+  },
+  "test": {
+    "username": "test",
+    "passHash": "e4b3c4991da676e49c9c491ad9f06818e3a89fe77d046672aae9d2162e00da81",
+    "coins": 4950,
+    "inventory": [],
+    "clothes": {
+      "shirt": "StarterShirt",
+      "pants": null,
+      "shoes": null,
+      "hand": null,
+      "offhand": null
+    },
+    "spinWheelSpins": [
+      "2025-11-21T09:31:41.080Z",
+      "2025-11-21T09:31:46.345Z",
+      "2025-11-21T09:31:50.144Z"
+    ],
+    "status": "",
+    "wallPosts": [
+      {
+        "author": "liorman",
+        "authorId": "lnrPQ7wYyZ8QReKuAAAL",
+        "text": "היי",
+        "timestamp": 1763710878686
+      }
+    ],
+    "friends": [
+      "liorman"
+    ],
+    "friendRequests": {
+      "sent": [],
+      "received": []
+    }
+  },
+  "test1": {
+    "username": "test1",
+    "passHash": "e4b3c4991da676e49c9c491ad9f06818e3a89fe77d046672aae9d2162e00da81",
+    "coins": 5250,
+    "inventory": [],
+    "clothes": {
+      "shirt": null,
+      "pants": null,
+      "shoes": null
+    },
+    "spinWheelSpins": [],
+    "status": "היי מה קורה זה טסט",
+    "wallPosts": [
+      {
+        "author": "liorman",
+        "authorId": "R3Hm3Cgm-oKceCjHAAAR",
+        "text": "היי",
+        "timestamp": 1763659837336
+      },
+      {
+        "author": "liorman",
+        "authorId": "EaSL08k1F11afIzzAAAX",
+        "text": "vhh",
+        "timestamp": 1763660557378
+      }
+    ],
+    "friends": [
+      "Yv8V8UNV_4AwtkTYAAAf"
+    ],
+    "friendRequests": {
+      "sent": [],
+      "received": []
+    }
+  }
+}

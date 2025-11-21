@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiplayer Sprite Game</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body dir="rtl">
+  <div id="loginOverlay">
+    <div class="loginWindow">
+      <div class="loginHeader">
+        <span data-i18n="loginTitle">כניסה למשחק</span>
+        <button id="languageToggleLogin" class="languageToggle" type="button">English</button>
+      </div>
+      <div class="loginBody">
+        <label>
+          <span data-i18n="usernameLabel">שם משתמש</span>
+          <input id="loginUsername" maxlength="20" autocomplete="username" data-i18n-placeholder="usernamePlaceholder" placeholder="שם משתמש" />
+        </label>
+        <label>
+          <span data-i18n="passwordLabel">סיסמה</span>
+          <input id="loginPassword" type="password" autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="סיסמה" />
+        </label>
+        <div class="loginActions">
+          <button id="loginBtn" type="button" data-i18n="loginButton">התחברות</button>
+          <button id="registerBtn" type="button" data-i18n="registerButton">הרשמה</button>
+        </div>
+        <div id="loginError" class="loginError"></div>
+      </div>
+    </div>
+  </div>
+  <div id="hud">
+    <input id="name" placeholder="שם שחקן" maxlength="20" data-i18n-placeholder="namePlaceholder" />
+    <div id="status" data-i18n="statusConnecting">מתחבר...</div>
+    <div id="online" class="online">מחוברים: 0</div>
+    <div id="scoreDisplay" class="score">ניקוד: 0 🪙: 0</div>
+    <button id="leaderboardBtn" title="לוח תוצאות" data-i18n-title="leaderboardTitle">🏆</button>
+    <button id="adminBtn" title="פאנל מנהלים" data-i18n-title="adminPanelTitle">⚙️</button>
+    <button id="logoutBtn" title="התנתקות מהחשבון" data-i18n="logoutButton">התנתקות</button>
+    <button id="soundToggle" title="הפעל / כבה צלילים" data-i18n-title="soundToggleTitle">🔊</button>
+    <button id="languageToggle" class="languageToggle" type="button">English</button>
+  </div>
+  <div id="leaderboardPanel" role="dialog" aria-hidden="true">
+    <div class="leaderboardWindow">
+      <div class="leaderboardHeader">
+        <div class="title" data-i18n="leaderboardTitle">🏆 לוח תוצאות</div>
+        <button class="closeBtn" id="closeLeaderboard">✕</button>
+      </div>
+      <div class="leaderboardBody" id="leaderboardList"></div>
+    </div>
+  </div>
+  <div id="adminPanel" role="dialog" aria-hidden="true">
+    <div class="adminWindow">
+      <div class="adminHeader">
+        <div class="title" data-i18n="adminPanelTitle">פאנל מנהלים</div>
+        <button class="closeBtn" id="closeAdmin">✕</button>
+      </div>
+      <div class="adminBody">
+        <div class="adminSection">
+          <div class="sectionTitle" data-i18n="adminServerStatus">מצב שרת</div>
+          <div id="adminStats" class="adminStats"></div>
+        </div>
+        <div class="adminSection">
+          <div class="sectionTitle" data-i18n="adminConnectedPlayers">שחקנים מחוברים</div>
+          <div id="adminPlayers" class="adminPlayers"></div>
+        </div>
+        <div class="adminSection">
+          <div class="sectionTitle" data-i18n="adminRegisteredUsers">כל המשתמשים הרשומים</div>
+          <div id="adminUsers" class="adminUsers"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <canvas id="game"></canvas>
+  <div id="minimapContainer">
+    <button id="minimapToggle" type="button" title="הגדל / הקטן מפה" data-i18n="minimapToggle">מפה</button>
+    <canvas id="minimap" aria-label="מיני מפה"></canvas>
+  </div>
+  <div id="chat">
+    <div id="messages" aria-hidden="true"></div>
+    <button id="chatToggle" aria-expanded="false" title="הצגת היסטוריית צ'אט" data-i18n="chatToggle">הצג היסטוריה</button>
+    <form id="chatForm">
+      <button id="emojiBtn" type="button" title="אמוג'ים" data-i18n-title="emojiTitle">😊</button>
+      <button id="quickChatBtn" type="button" title="צ'אט מובנה" data-i18n-title="quickChatTitle">💬</button>
+      <button id="bagBtn" type="button" title="תיק / סל חפצים" data-i18n-title="bagButtonTitle">🎒</button>
+      <button id="friendsBtn" type="button" title="חברים" data-i18n-title="friendsButtonTitle">👥</button>
+      <button id="shopBtn" type="button" title="חנות" data-i18n-title="shopButtonTitle">🛒</button>
+      <button id="spinWheelBtn" type="button" title="גלגל מזל" data-i18n-title="spinButtonTitle">🎰</button>
+      <button id="gameBtn" type="button" title="מיני משחק אוברבורד" data-i18n-title="gameButtonTitle">🎮</button>
+      <input id="chatInput" placeholder="כתוב הודעה..." maxlength="200" autocomplete="off" data-i18n-placeholder="chatPlaceholder" />
+      <button type="submit" data-i18n="chatSend">שלח</button>
+      <div id="emojiPanel" role="menu" aria-hidden="true"></div>
+      <div id="quickChatPanel" role="menu" aria-hidden="true"></div>
+    </form>
+  </div>
+  <div id="bagPanel" role="dialog" aria-hidden="true"></div>
+  <div id="friendsPanel" role="dialog" aria-hidden="true">
+    <div class="friendsWindow">
+      <div class="friendsHeader">
+        <div class="title" data-i18n="friendsPanelTitle">👥 חברים</div>
+        <button class="closeBtn" id="closeFriends">✕</button>
+      </div>
+      <div class="friendsBody">
+        <div class="friendsTabs">
+          <button class="tabBtn active" data-tab="friends" data-i18n="friendsTabFriends">חברים</button>
+          <button class="tabBtn" data-tab="requests" data-i18n="friendsTabRequests">בקשות חברות</button>
+        </div>
+        <div id="friendsList" class="friendsList"></div>
+        <div id="requestsList" class="requestsList" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+  <div id="shopPanel" role="dialog" aria-hidden="true"></div>
+  <div id="spinWheelPanel" role="dialog" aria-hidden="true"></div>
+  <div id="gamePanel" role="dialog" aria-hidden="true">
+    <div class="gameWindow">
+      <div class="gameHeader">
+        <div class="title" data-i18n="gamePanelTitle">🎮 מיני משחק אוברבורד</div>
+        <button class="closeBtn" id="closeGame">✕</button>
+      </div>
+      <div class="gameBody">
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        <div class="gameControls">
+          <div class="gameScore">
+            <span data-i18n="gameScoreLabel">מטבעות:</span>
+            <span id="gameCoins">0</span>
+          </div>
+          <div class="gameDistance">
+            <span data-i18n="gameDistanceLabel">מרחק:</span>
+            <span id="gameDistance">0</span>
+          </div>
+          <button id="gameJumpBtn" class="gameJumpButton" data-i18n="gameJumpButton">קפוץ (Space)</button>
+          <button id="gameEndBtn" class="gameEndButton" data-i18n="gameEndButton">סיום משחק</button>
+        </div>
+        <div id="gameResult" class="gameResult" style="display: none;">
+          <div class="gameResultTitle" data-i18n="gameResultTitle">🎉 מזל טוב!</div>
+          <div class="gameResultCoins">
+            <span data-i18n="gameResultCoinsPrefix">קיבלת</span>
+            <span id="resultCoins">0</span>
+            <span data-i18n="gameResultCoinsSuffix">מטבעות</span>
+          </div>
+          <button id="closeGameResult" class="closeResultBtn" data-i18n="closeButton">סגור</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="profilePanel" role="dialog" aria-hidden="true">
+    <div class="profileWindow">
+      <div class="profileHeader">
+        <div class="title">פרופיל</div>
+        <button class="closeBtn" id="closeProfile">✕</button>
+      </div>
+      <div class="profileBody">
+        <div class="profileAvatarSection">
+          <canvas id="profileAvatar" width="120" height="180"></canvas>
+          <div class="profileName" id="profileName">שחקן</div>
+          <div class="profileLevel" id="profileLevel">רמה 1</div>
+        </div>
+        <div class="profileContent">
+          <div class="profileStatusSection">
+            <div class="sectionTitle" data-i18n="profileStatusTitle">סטטוס</div>
+            <div class="profileStatus" id="profileStatus" data-i18n="profileStatusEmpty">אין סטטוס</div>
+            <input type="text" id="profileStatusInput" placeholder="כתוב סטטוס..." maxlength="100" style="display: none;" data-i18n-placeholder="profileStatusPlaceholder" />
+            <button id="editStatusBtn" class="editBtn" data-i18n="editStatusButton">ערוך סטטוס</button>
+          </div>
+          <div class="profileFriendsSection" id="profileFriendsSection" style="display: none;">
+            <button id="sendFriendRequestBtn" class="friendRequestBtn" type="button" data-i18n="sendFriendRequest">שלח בקשת חברות</button>
+            <button id="sendTradeRequestBtn" class="tradeRequestBtn" type="button" data-i18n="sendTradeRequest">שלח הצעת החלפה</button>
+            <div id="friendRequestStatus" class="friendRequestStatus"></div>
+          </div>
+          <div class="profileWallSection">
+            <div class="sectionTitle" data-i18n="profileWallTitle">קיר פרופיל</div>
+            <div id="profileWall" class="profileWall"></div>
+            <div class="wallPostForm">
+              <input type="text" id="wallPostInput" placeholder="כתוב הודעה בקיר..." maxlength="200" data-i18n-placeholder="wallPostPlaceholder" />
+              <button id="wallPostBtn" data-i18n="wallPostButton">פרסם</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="tradePanel" role="dialog" aria-hidden="true">
+    <div class="tradeWindow">
+      <div class="tradeHeader">
+        <div class="title" data-i18n="tradePanelTitle">🔄 החלפה</div>
+        <button class="closeBtn" id="closeTradePanel" type="button">✕</button>
+      </div>
+      <div class="tradeBody">
+        <div class="tradeColumn myTrade">
+          <div class="tradeColumnTitle" data-i18n="tradeMyItemsTitle">הפריטים שלי</div>
+          <div id="tradeMyItems" class="tradeItems"></div>
+          <div class="tradeColumnActions">
+            <button id="tradeAddItemBtn" type="button" data-i18n="tradeAddItemButton">הוסף פריט מהתיק</button>
+            <div id="tradeBagHint" class="tradeHint" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="tradeColumn partnerTrade">
+          <div class="tradeColumnTitle">
+            <span data-i18n="tradePartnerItemsTitle">הפריטים של</span>
+            <span id="tradePartnerLabel">...</span>
+          </div>
+          <div id="tradePartnerItems" class="tradeItems"></div>
+        </div>
+      </div>
+      <div class="tradeFooter">
+        <div class="tradeStatusGroup">
+          <div>
+            <div class="tradeStatusLabel" data-i18n="tradeMyStatusLabel">אני</div>
+            <div id="tradeMyStatus" class="tradeStatus">ממתין</div>
+          </div>
+          <div>
+            <div class="tradeStatusLabel" data-i18n="tradePartnerStatusLabel">שותף</div>
+            <div id="tradePartnerStatus" class="tradeStatus">ממתין</div>
+          </div>
+        </div>
+        <div id="tradeCompletionMessage" class="tradeCompletionMessage" style="display:none;"></div>
+        <div class="tradeFooterActions">
+          <button id="tradeConfirmBtn" type="button" data-i18n="tradeConfirmButton">אשר החלפה</button>
+          <button id="tradeCancelBtn" type="button" data-i18n="tradeCancelButton">בטל</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="tradeInvite" aria-hidden="true">
+    <div class="tradeInviteWindow">
+      <div id="tradeInviteText" data-i18n="tradeInviteMessage">שחקן רוצה להחליף איתך</div>
+      <div class="tradeInviteActions">
+        <button id="tradeInviteAccept" type="button">✓</button>
+        <button id="tradeInviteReject" type="button">✗</button>
+      </div>
+    </div>
+  </div>
+  <!-- טעינת לקוח Socket.IO מהנתיב המותאם אישית -->
+  <script src="/game-io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
